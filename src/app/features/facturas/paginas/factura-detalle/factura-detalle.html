@@ -1,0 +1,42 @@
+@if (factura(); as factura) {
+  <nz-descriptions nzTitle="Detalle de factura" nzBordered [nzColumn]="1">
+    <nz-descriptions-item nzTitle="ID">{{ factura.id }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Proveedor">{{ factura.proveedor }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Número de factura">
+      {{ factura.numeroFactura }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Fecha">
+      {{ factura.fecha | date: 'dd/MM/yyyy' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Moneda">{{ factura.moneda }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Importe">
+      {{ factura.importe | currency: factura.moneda : 'symbol' : '1.2-2' : 'es-MX' }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Estado">
+      <app-estado-badge [estado]="factura.estado" />
+    </nz-descriptions-item>
+  </nz-descriptions>
+
+  <nz-space style="margin-top: 16px">
+    @if (factura.estado === 'PENDIENTE') {
+      <button
+        *nzSpaceItem
+        nz-button
+        nzType="primary"
+        type="button"
+        (click)="cambiarEstado('APROBADA')"
+      >
+        Aprobar
+      </button>
+      <button *nzSpaceItem nz-button nzDanger type="button" (click)="cambiarEstado('RECHAZADA')">
+        Rechazar
+      </button>
+    }
+  </nz-space>
+
+  @if (errorCambioEstado(); as error) {
+    <nz-alert nzType="error" nzShowIcon [nzMessage]="error" style="margin-top: 16px" />
+  }
+} @else {
+  <p>No se encontró la factura.</p>
+}

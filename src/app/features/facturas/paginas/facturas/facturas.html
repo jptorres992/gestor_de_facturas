@@ -1,0 +1,54 @@
+<h1>Facturas</h1>
+
+<input nz-input placeholder="Buscar por proveedor o número de factura" [formControl]="busqueda" />
+
+<nz-select [formControl]="estado" style="width: 200px">
+  <nz-option nzValue="" nzLabel="Todos los estados"></nz-option>
+  <nz-option nzValue="PENDIENTE" nzLabel="Pendiente"></nz-option>
+  <nz-option nzValue="APROBADA" nzLabel="Aprobada"></nz-option>
+  <nz-option nzValue="RECHAZADA" nzLabel="Rechazada"></nz-option>
+</nz-select>
+
+@if (facturas$ | async; as resultado) {
+  @if (resultado.tipo == 'error') {
+    <nz-alert
+      nzType="error"
+      nzShowIcon
+      nzMessage="Error al cargar facturas"
+      [nzDescription]="resultado.mensaje"
+    ></nz-alert>
+  } @else {
+    <nz-table #tablaFacturas [nzData]="resultado.facturas" nzNoResult="No se encontraron facturas">
+      <thead>
+        <tr>
+          <th>Proveedor</th>
+          <th>Número de factura</th>
+          <th>Fecha</th>
+          <th>Moneda</th>
+          <th>Importe</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (factura of tablaFacturas.data; track factura.id) {
+          <tr>
+            <td>{{ factura.proveedor }}</td>
+            <td>
+              <a [routerLink]="['/facturas', factura.id]">
+                {{ factura.numeroFactura }}
+              </a>
+            </td>
+            <td>{{ factura.fecha | date: 'dd/MM/yyyy' }}</td>
+            <td>
+              {{ factura.moneda }}
+            </td>
+            <td>{{ factura.importe | currency: factura.moneda : 'symbol' : '1.2-2' : 'es-MX' }}</td>
+            <td><app-estado-badge [estado]="factura.estado" /></td>
+          </tr>
+        }
+      </tbody>
+    </nz-table>
+  }
+} @else {
+  <p>Cargando facturas <nz-icon nzType="loading" /></p>
+}

@@ -1,0 +1,15 @@
+form {
+  max-width: 480px;
+}
+
+.error-mensaje {
+  color: #ff4d4f;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.estado-validacion {
+  color: #8c8c8c;
+  font-size: 12px;
+  margin-top: 4px;
+}

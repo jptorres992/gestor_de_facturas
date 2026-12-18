@@ -1,0 +1,103 @@
+{
+  "facturas": [
+    {
+      "id": 1,
+      "proveedor": "Distribuidora del Norte SA de CV",
+      "numeroFactura": "F-2024-001",
+      "fecha": "2024-05-10",
+      "moneda": "MXN",
+      "importe": 15800.5,
+      "estado": "RECHAZADA"
+    },
+    {
+      "id": 2,
+      "proveedor": "Servicios Logísticos Andinos SAS",
+      "numeroFactura": "F-2024-002",
+      "fecha": "2024-05-12",
+      "moneda": "COP",
+      "importe": 4250000,
+      "estado": "APROBADA"
+    },
+    {
+      "id": 3,
+      "proveedor": "Global Packaging Inc",
+      "numeroFactura": "F-2024-003",
+      "fecha": "2024-05-15",
+      "moneda": "USD",
+      "importe": 3120.75,
+      "estado": "RECHAZADA"
+    },
+    {
+      "id": 4,
+      "proveedor": "Distribuidora del Norte SA de CV",
+      "numeroFactura": "F-2024-004",
+      "fecha": "2024-06-01",
+      "moneda": "MXN",
+      "importe": 980,
+      "estado": "PENDIENTE"
+    },
+    {
+      "id": 5,
+      "proveedor": "Transportes Rápidos del Bajío SA de CV",
+      "numeroFactura": "F-2024-005",
+      "fecha": "2024-06-03",
+      "moneda": "MXN",
+      "importe": 27450.9,
+      "estado": "APROBADA"
+    },
+    {
+      "id": 6,
+      "proveedor": "Global Packaging Inc",
+      "numeroFactura": "F-2024-006",
+      "fecha": "2024-06-10",
+      "moneda": "USD",
+      "importe": 8800,
+      "estado": "PENDIENTE"
+    },
+    {
+      "id": 7,
+      "proveedor": "Servicios Logísticos Andinos SAS",
+      "numeroFactura": "F-2024-007",
+      "fecha": "2024-06-18",
+      "moneda": "COP",
+      "importe": 1530000,
+      "estado": "PENDIENTE"
+    },
+    {
+      "id": 8,
+      "proveedor": "Papelería y Suministros Zapata SA de CV",
+      "numeroFactura": "F-2024-008",
+      "fecha": "2024-06-21",
+      "moneda": "MXN",
+      "importe": 5340.25,
+      "estado": "RECHAZADA"
+    },
+    {
+      "proveedor": "fsd",
+      "numeroFactura": "F-2024-012",
+      "fecha": "2026-12-17",
+      "moneda": "MXN",
+      "importe": 1,
+      "estado": "RECHAZADA",
+      "id": 9
+    },
+    {
+      "proveedor": "dfg",
+      "numeroFactura": "F-2024-013",
+      "fecha": "2026-12-15",
+      "moneda": "MXN",
+      "importe": 1,
+      "estado": "APROBADA",
+      "id": 10
+    },
+    {
+      "proveedor": "moob",
+      "numeroFactura": "F-2024-014",
+      "fecha": "2026-12-16",
+      "moneda": "MXN",
+      "importe": 1,
+      "estado": "PENDIENTE",
+      "id": 11
+    }
+  ]
+}
